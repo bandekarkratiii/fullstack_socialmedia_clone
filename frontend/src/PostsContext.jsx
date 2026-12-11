@@ -3,6 +3,8 @@ import { createContext, useContext, useState, useEffect } from 'react'
 
 const PostsContext = createContext()
 
+const API_URL = import.meta.env.VITE_API_URL
+
 const initialUsers = [
   {
     id: 1,
@@ -119,7 +121,7 @@ export function PostsProvider({ children }) {
     const fetchPosts = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/posts'
+          `${API_URL}/api/posts`
         )
 
         if (!response.ok) {
@@ -146,13 +148,14 @@ export function PostsProvider({ children }) {
           setPosts(formattedPosts)
           console.log('Posts fetched from MongoDB:', formattedPosts)
         }
-
       } catch (error) {
         console.error('Post fetching error:', error.message)
       }
     }
 
-    fetchPosts()
+    if (API_URL) {
+      fetchPosts()
+    }
   }, [])
 
   // FOLLOW AND UNFOLLOW

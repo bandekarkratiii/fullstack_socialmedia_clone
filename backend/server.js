@@ -12,7 +12,13 @@ const postRoutes = require('./routes/postRoutes')
 const app = express()
 
 // MIDDLEWARE
-app.use(cors())
+app.use(cors({
+  origin: process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(',')
+    : true,
+  credentials: true
+}))
+
 app.use(express.json())
 
 // REQUEST MONITOR
