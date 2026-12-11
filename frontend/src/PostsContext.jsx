@@ -1,5 +1,5 @@
 
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useState, useEffect } from 'react'
 
 const PostsContext = createContext()
 
@@ -113,6 +113,47 @@ export function PostsProvider({ children }) {
   const [savedPosts, setSavedPosts] = useState([])
   const [users, setUsers] = useState(initialUsers)
   const [followingUsers, setFollowingUsers] = useState([])
+
+  // FETCH POSTS FROM MONGODB
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        const response = await fetch(
+          'http://localhost:5000/api/posts'
+        )
+
+        if (!response.ok) {
+          throw new Error('Could not fetch posts')
+        }
+
+        const data = await response.json()
+
+        if (data.length > 0) {
+          const formattedPosts = data.map((post) => ({
+            id: post._id,
+            username: post.user?.username || 'unknown_user',
+            location: '',
+            image: post.image,
+            caption: post.caption,
+            likes: post.likes.length,
+            comments: post.comments.map((comment) => ({
+              id: comment._id,
+              username: comment.user?.username || 'user',
+              text: comment.text
+            }))
+          }))
+
+          setPosts(formattedPosts)
+          console.log('Posts fetched from MongoDB:', formattedPosts)
+        }
+
+      } catch (error) {
+        console.error('Post fetching error:', error.message)
+      }
+    }
+
+    fetchPosts()
+  }, [])
 
   // FOLLOW AND UNFOLLOW
   const toggleFollow = (username) => {

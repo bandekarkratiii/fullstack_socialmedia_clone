@@ -10,8 +10,9 @@ function Signup() {
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleSignup = (e) => {
+  const handleSignup = async (e) => {
     e.preventDefault()
 
     if (!fullname || !username || !email || !password) {
@@ -19,8 +20,43 @@ function Signup() {
       return
     }
 
-    alert('Account created successfully!')
-    navigate('/')
+    try {
+      setLoading(true)
+
+      const response = await fetch(
+        'http://localhost:5000/api/auth/register',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            username,
+            name: fullname,
+            email,
+            password
+          })
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        alert(data.message || 'Registration failed')
+        return
+      }
+
+      alert('Account created successfully!')
+
+      navigate('/')
+
+    } catch (error) {
+      alert('Cannot connect to server. Please try again.')
+      console.error(error)
+
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -64,7 +100,9 @@ function Signup() {
             onChange={(e) => setPassword(e.target.value)}
           />
 
-          <button type="submit">Sign up</button>
+          <button type="submit" disabled={loading}>
+            {loading ? 'Creating account...' : 'Sign up'}
+          </button>
 
         </form>
 

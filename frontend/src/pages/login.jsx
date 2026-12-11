@@ -8,17 +8,57 @@ function Login() {
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault()
 
     if (!email || !password) {
-      alert('Please enter email and password')
+      alert('Please enter email/username and password')
       return
     }
 
-    alert('Welcome to Instagram Clone!')
-    navigate('/home')
+    try {
+      setLoading(true)
+
+      const response = await fetch(
+        'http://localhost:5000/api/auth/login',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email,
+            password
+          })
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        alert(data.message || 'Login failed')
+        return
+      }
+
+      // SAVE JWT TOKEN
+      localStorage.setItem('token', data.token)
+
+      // SAVE LOGGED-IN USER
+      localStorage.setItem('user', JSON.stringify(data.user))
+
+      alert('Welcome to Instagram Clone!')
+
+      navigate('/home')
+
+    } catch (error) {
+      alert('Cannot connect to server. Please try again.')
+      console.error(error)
+
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -44,7 +84,9 @@ function Login() {
             onChange={(e) => setPassword(e.target.value)}
           />
 
-          <button type="submit">Log in</button>
+          <button type="submit" disabled={loading}>
+            {loading ? 'Logging in...' : 'Log in'}
+          </button>
 
         </form>
 

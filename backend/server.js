@@ -4,8 +4,9 @@ const cors = require('cors')
 const mongoose = require('mongoose')
 require('dotenv').config()
 
-// IMPORT AUTHENTICATION ROUTES
+// IMPORT ROUTES
 const authRoutes = require('./routes/authRoutes')
+const postRoutes = require('./routes/postRoutes')
 
 // CREATE EXPRESS APPLICATION
 const app = express()
@@ -14,6 +15,12 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
+// REQUEST MONITOR
+app.use((req, res, next) => {
+  console.log('REQUEST RECEIVED:', req.method, req.url)
+  next()
+})
+
 // TEST ROUTE
 app.get('/', (req, res) => {
   res.send('Instagram Clone Backend is Running!')
@@ -21,6 +28,19 @@ app.get('/', (req, res) => {
 
 // AUTHENTICATION ROUTES
 app.use('/api/auth', authRoutes)
+
+// POST ROUTES
+app.use('/api/posts', postRoutes)
+
+// HANDLE UNKNOWN ROUTES
+app.use((req, res) => {
+  console.log('ROUTE NOT FOUND:', req.method, req.originalUrl)
+
+  res.status(404).json({
+    message: 'Route not found',
+    requestedURL: req.originalUrl
+  })
+})
 
 // CONNECT TO MONGODB
 mongoose.connect(process.env.MONGO_URI)
