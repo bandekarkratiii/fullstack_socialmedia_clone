@@ -1,7 +1,7 @@
 
 import { useNavigate } from 'react-router-dom'
 import { usePosts } from '../PostsContext'
-import '../Home.css'
+import '../home.css'
 
 function Saved() {
   const navigate = useNavigate()
