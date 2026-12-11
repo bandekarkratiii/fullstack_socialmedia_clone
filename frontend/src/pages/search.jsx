@@ -1,8 +1,8 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import '../Home.css'
-import '../Search.css'
+import '../home.css'
+import '../search.css'
 
 function Search() {
   const navigate = useNavigate()
