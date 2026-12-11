@@ -1,12 +1,12 @@
 
 import { Routes, Route } from 'react-router-dom'
 
-import Login from './pages/Login'
-import Signup from './pages/Signup'
-import Home from './pages/Home'
-import Profile from './pages/Profile'
-import Saved from './pages/Saved'
-import Search from './pages/Search'
+import Login from './pages/login'
+import Signup from './pages/signup'
+import Home from './pages/home'
+import Profile from './pages/profile'
+import Saved from './pages/saved'
+import Search from './pages/search'
 
 import { PostsProvider } from './PostsContext'
 
