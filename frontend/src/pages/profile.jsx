@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { usePosts } from '../PostsContext'
-import '../Profile.css'
+import '../profile.css'
 
 function Profile() {
   const navigate = useNavigate()
